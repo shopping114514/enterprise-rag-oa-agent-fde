@@ -15,9 +15,16 @@
 - **模拟 OA 审批流 Agent（HITL 人工审批门禁）**：自动按制度校验金额上限与合规条款并创建 `PENDING_APPROVAL` 申请单，严禁 AI 自动审批通过，必须由 L3 经理人工签核。
 - **一键运行 Eval 评测与 4 标签页 Web 交付台**：支持实时切换身份测试越权拦截、体验 OA 审批流与查看 Eval 指标。
 
-## 运行效果预览
+## 运行效果预览与 UI 优化前后对比
 
-![Enterprise-RAG-OA-Agent-FDE Web Console](docs/screenshots/demo.png)
+> **设计调性**：参考 **飞书 / Linear / Notion AI** 现代企业办公 SaaS 风格，从深色开发者调试框升级为浅色高信任度知识库与审批工作台。
+> - **场景调性区分**：采用纯白与浅灰层次区分于工业暗黑大屏，顶部常驻 `RBAC 检索前强过滤已开启` 安全徽章；
+> - **信任优先的拒答与溯源卡片**：将 raw JSON 替换为对话气泡 + 琥珀色安全拒答卡（清晰展示 `pre_filtered_hits: 0`、`leaked_chunks: 0` 审计元信息）与带页码的原文引用卡；
+> - **降低演示门槛**：左侧增加 3 个一键快捷测试用例胶囊，方便业务方与面试官 1 秒切换验证越权拦截与合法溯源。
+
+| 优化前（v1.0 调试框） | 优化后（v2.0 飞书 / Linear 现代 SaaS 风格） |
+| :---: | :---: |
+| ![Before v1.0](docs/screenshots/demo_v1_before.png) | ![After v2.0](docs/screenshots/demo.png) |
 
 ## 快速开始
 
