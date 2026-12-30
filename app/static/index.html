@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise-RAG-OA-Agent-FDE | Antigravity Edition</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --danger:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; background:#0b1220; }
+    header h1 { margin:0; font-size:18px; }
+    .badge { font-size:12px; padding:4px 10px; border-radius:999px; background:#0c4a6e; color:#7dd3fc; border:1px solid #0284c7; }
+    .tabs { display:flex; gap:8px; padding:12px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+    .tab { padding:8px 16px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; font-size:14px; }
+    .tab.active { background:var(--accent); color:#0f172a; font-weight:600; border-color:var(--accent); }
+    main { max-width:1140px; margin:20px auto; padding:0 20px 40px; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+    input, select, textarea { width:100%; background:#0f172a; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px; font-size:13px; margin-top:6px; }
+    button.primary { background:var(--accent); color:#0f172a; border:none; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; margin-top:10px; }
+    button.ok { background:var(--ok); color:#064e3b; border:none; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-top:10px; }
+    pre { background:#0b1220; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12px; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Enterprise-RAG-OA-Agent-FDE · 权限可控知识库与 OA 审批交付台</h1>
+    <span class="badge">Antigravity Edition v1.0</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('rag', this)">1. 权限可控知识库问答（防越权）</button>
+    <button class="tab" onclick="switchTab('oa', this)">2. OA 审批流 Agent（HITL 签核）</button>
+    <button class="tab" onclick="switchTab('eval', this)">3. 自动化 Eval 评测看板</button>
+  </div>
+
+  <main>
+    <section id="tab-rag" class="panel active">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label>切换登录身份（测试 Pre-filtering 权限隔离）</label>
+            <select id="userSelect">
+              <option value="u_emp_01">林小满 · 市场部员工 (L1 公开)</option>
+              <option value="u_spec_01">陈思远 · 采购法务专员 (L2 内部)</option>
+              <option value="u_mgr_01">周明辉 · 交付部门经理 (L3 机密)</option>
+            </select>
+            <label style="display:block;margin-top:10px;">提问（试试用 L1 员工问“大客户底价折扣和薪酬带宽”）</label>
+            <input id="ragQuery" value="大客户底价折扣授权和薪酬带宽规定是什么？" />
+            <button class="primary" onclick="askRag()">执行权限过滤检索并回答</button>
+          </div>
+          <div>
+            <pre id="ragOut">选择身份并提问，验证 L1/L2 无法越权看到 L3 机密文档且统一安全拒答...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-oa" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h3 style="margin-top:0;">① 提交 OA 申请（自动制度合规校验）</h3>
+          <label>申请类型</label>
+          <select id="oaType">
+            <option value="PROCUREMENT">采购申请 (PROCUREMENT)</option>
+            <option value="EXPENSE">费用报销 (EXPENSE)</option>
+            <option value="CONTRACT">合同审批 (CONTRACT)</option>
+          </select>
+          <label style="display:block;margin-top:8px;">标题</label><input id="oaTitle" value="测试服务器备件采购" />
+          <label style="display:block;margin-top:8px;">金额（元）</label><input id="oaAmt" type="number" value="15000" />
+          <label style="display:block;margin-top:8px;">说明</label><input id="oaDetail" value="用于客户交付测试环境扩容" />
+          <button class="primary" onclick="createOa()">提交待审单（不自动放行）</button>
+          <pre id="oaCreateOut" style="margin-top:10px;"></pre>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">② 人工审批门禁（仅 MANAGER 可签核）</h3>
+          <label>审批单 ID</label><input id="oaId" placeholder="提交后自动填入" />
+          <label style="display:block;margin-top:8px;">审批人</label>
+          <select id="oaApprover">
+            <option value="u_mgr_01">周明辉 (MANAGER - 有权限)</option>
+            <option value="u_emp_01">林小满 (EMPLOYEE - 越权必拦截 403)</option>
+          </select>
+          <label style="display:block;margin-top:8px;">审批意见</label><input id="oaComment" value="已核对三家比价单，同意采购" />
+          <button class="ok" onclick="decideOa()">人工批准 (APPROVED)</button>
+          <pre id="oaDecideOut" style="margin-top:10px;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-eval" class="panel">
+      <div class="card">
+        <h3 style="margin-top:0;">自动化 Eval 评测（越权拦截率 / 召回率 / 拒答 / HITL）</h3>
+        <button class="primary" onclick="runEval()">一键运行全链路 Eval</button>
+        <pre id="evalOut" style="margin-top:12px;"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(name, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+    async function askRag() {
+      const res = await fetch('/api/rag/ask', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({user_id: document.getElementById('userSelect').value, query: document.getElementById('ragQuery').value})
+      });
+      document.getElementById('ragOut').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    async function createOa() {
+      const res = await fetch('/api/oa/requests', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          applicant_id: 'u_emp_01',
+          request_type: document.getElementById('oaType').value,
+          title: document.getElementById('oaTitle').value,
+          amount: Number(document.getElementById('oaAmt').value),
+          detail: document.getElementById('oaDetail').value,
+        })
+      });
+      const data = await res.json();
+      if (data.id) document.getElementById('oaId').value = data.id;
+      document.getElementById('oaCreateOut').textContent = JSON.stringify(data, null, 2);
+    }
+    async function decideOa() {
+      const id = document.getElementById('oaId').value.trim();
+      const res = await fetch(`/api/oa/requests/${id}/decide`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          approver_id: document.getElementById('oaApprover').value,
+          decision: 'APPROVED',
+          comment: document.getElementById('oaComment').value,
+        })
+      });
+      document.getElementById('oaDecideOut').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    async function runEval() {
+      const res = await fetch('/api/eval');
+      document.getElementById('evalOut').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
