@@ -15,6 +15,10 @@
 - **模拟 OA 审批流 Agent（HITL 人工审批门禁）**：自动按制度校验金额上限与合规条款并创建 `PENDING_APPROVAL` 申请单，严禁 AI 自动审批通过，必须由 L3 经理人工签核。
 - **一键运行 Eval 评测与 4 标签页 Web 交付台**：支持实时切换身份测试越权拦截、体验 OA 审批流与查看 Eval 指标。
 
+## 运行效果预览
+
+![Enterprise-RAG-OA-Agent-FDE Web Console](docs/screenshots/demo.png)
+
 ## 快速开始
 
 ```bash
