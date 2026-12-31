@@ -3,214 +3,476 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enterprise-RAG-OA-Agent-FDE | Antigravity Edition</title>
+  <title>Enterprise-RAG-OA-Agent-FDE | 权限可控知识库与 OA 审批台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181b' stroke-width='2'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E" />
   <style>
-    /* Linear / Feishu / Notion AI Clean Light Enterprise SaaS Theme */
+    /* Swiss Editorial Minimal Enterprise SaaS — Generated via UI/UX Pro Max + Taste Skill + Emil Design Eng + Impeccable */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
-      --bg: #f6f8fa;
+      --bg: #fafafa;
       --surface: #ffffff;
-      --line: #e5e7eb;
-      --ink: #111827;
-      --muted: #6b7280;
-      --primary: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --ok-bg: #ecfdf5; --ok-fg: #047857;
-      --warn-bg: #fffbeb; --warn-fg: #b45309; --warn-border: #fde68a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg); color: var(--ink); font-size: 13.5px; line-height: 1.6;
-    }
-    header {
-      background: var(--surface); border-bottom: 1px solid var(--line);
-      padding: 12px 28px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 30px; height: 30px; border-radius: 8px; background: var(--primary);
-      color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px;
-    }
-    .brand h1 { font-size: 15.5px; font-weight: 700; }
-    .brand .sub { font-size: 11.5px; color: var(--muted); }
-    .header-right { display: flex; align-items: center; gap: 10px; }
-    .shield-pill {
-      font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
-      background: var(--ok-bg); color: var(--ok-fg); border: 1px solid #a7f3d0; font-weight: 600;
-    }
-    .edition-pill {
-      font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
-      background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; font-weight: 600;
+      --surface-subtle: #f4f4f5;
+      --surface-hover: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+
+      --ok-fg: #047857;
+      --ok-bg: rgba(16, 185, 129, 0.08);
+      --ok-border: rgba(16, 185, 129, 0.28);
+      --warn-fg: #b45309;
+      --warn-bg: rgba(217, 119, 6, 0.08);
+      --warn-border: rgba(217, 119, 6, 0.28);
+      --err-fg: #b91c1c;
+      --err-bg: rgba(220, 38, 38, 0.08);
+      --err-border: rgba(220, 38, 38, 0.28);
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --dur-fast: 140ms;
+      --dur-base: 220ms;
+      --font-sans: "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    .nav {
-      background: var(--surface); border-bottom: 1px solid var(--line);
-      padding: 0 28px; display: flex; gap: 20px;
+    ::selection { background: var(--primary); color: var(--primary-fg); }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .icon {
+      width: 15px; height: 15px; flex-shrink: 0;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .icon-sm { width: 13.5px; height: 13.5px; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 7px;
+      background: var(--primary); color: var(--primary-fg);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand .sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+    .header-meta {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .guard-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 6px;
+      background: var(--ok-bg); color: var(--ok-fg);
+      border: 1px solid var(--ok-border);
+      font-weight: 600;
+    }
+    .ver-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 24px;
     }
     .tab {
-      padding: 11px 4px; border: none; border-bottom: 2px solid transparent;
-      background: transparent; color: var(--muted); cursor: pointer; font-size: 13.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 12px 2px;
+      border: none; border-bottom: 2px solid transparent;
+      background: transparent; color: var(--text-muted);
+      cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 500;
+      transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
     }
-    .tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--text); border-bottom-color: var(--primary); font-weight: 650; }
 
-    main { max-width: 1160px; margin: 20px auto; padding: 0 20px 36px; }
+    /* Workspace Layout */
+    main { max-width: 1140px; margin: 0 auto; padding: 24px 24px 56px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
-    .grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 900px) { .grid-2, .grid-eq { grid-template-columns: 1fr; } }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 12px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.03);
+    .split-rag {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    .card-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+    .split-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .split-rag, .split-eq { grid-template-columns: 1fr; }
+      .header-inner, .nav-inner, main { padding-left: 16px; padding-right: 16px; }
+    }
 
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 10px; }
+    .surface-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 14.5px; font-weight: 650; letter-spacing: -0.01em;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .section-hint { font-size: 12px; color: var(--text-muted); }
+
+    label {
+      display: block; font-size: 12.5px; font-weight: 500;
+      color: var(--text-secondary); margin-top: 14px; margin-bottom: 5px;
+    }
+    label.first { margin-top: 0; }
+
     input, select, textarea {
-      width: 100%; background: #fff; color: var(--ink);
-      border: 1px solid #d1d5db; border-radius: 8px; padding: 9px 11px; font-size: 13px; margin-top: 5px;
+      width: 100%; height: 38px;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: 8px;
+      padding: 0 11px; font-family: inherit; font-size: 13.5px;
+      transition: border-color var(--dur-fast) ease;
     }
-    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,.1); }
-    button.primary {
-      background: var(--primary); color: #fff; border: none; border-radius: 8px;
-      padding: 9px 16px; font-weight: 600; cursor: pointer; margin-top: 12px; width: 100%; font-size: 13.5px;
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
     }
-    button.primary:hover { background: #1e40af; }
 
-    .prompt-pills { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
-    .p-pill {
-      text-align: left; background: #f9fafb; border: 1px solid var(--line); border-radius: 8px;
-      padding: 8px 10px; font-size: 12.2px; color: #374151; cursor: pointer;
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 38px; padding: 0 16px; border-radius: 8px;
+      font-family: inherit; font-size: 13.5px; font-weight: 500;
+      cursor: pointer; border: 1px solid transparent;
+      transition: background-color var(--dur-fast) ease, opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
     }
-    .p-pill:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary); color: var(--primary-fg);
+      width: 100%; margin-top: 14px;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-approve {
+      background: #047857; color: #ffffff;
+      width: 100%; margin-top: 14px;
+    }
+    .btn-approve:hover { background: #065f46; }
+    .btn-auto { width: auto; margin-top: 0; }
 
-    /* Answer & Citation Cards */
-    .user-bubble {
-      background: var(--primary-soft); border: 1px solid #dbeafe; border-radius: 10px;
-      padding: 10px 14px; margin-bottom: 14px; font-size: 13.5px; color: #1e3a8a;
+    /* Preset Case List (Flat Divider List, Zero Nested Cards) */
+    .cases-heading {
+      margin-top: 20px; margin-bottom: 8px;
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
     }
-    .refusal-card {
-      background: var(--warn-bg); border: 1px solid var(--warn-border);
-      border-left: 4px solid #d97706; border-radius: 10px; padding: 14px 16px;
+    .case-list {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
     }
-    .refusal-title { font-weight: 700; color: var(--warn-fg); font-size: 14px; margin-bottom: 6px; }
-    .answer-card {
-      background: #fff; border: 1px solid #d1d5db; border-left: 4px solid #059669;
-      border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+    .case-btn {
+      width: 100%; text-align: left;
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 10px 12px;
+      background: var(--surface); color: var(--text-secondary);
+      border: none; border-bottom: 1px solid var(--border);
+      font-family: inherit; font-size: 12.5px; line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
     }
-    .cite-card {
-      background: #f9fafb; border: 1px solid var(--line); border-radius: 8px;
-      padding: 10px 12px; margin-top: 8px; font-size: 12.5px;
+    .case-btn:last-child { border-bottom: none; }
+    .case-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .case-btn .icon { margin-top: 2px; color: var(--text-muted); }
+    .case-btn:hover .icon { color: var(--text); }
+
+    /* Output Area */
+    .query-strip {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 9px;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
-    .cite-head { display: flex; justify-content: space-between; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-    .trace-meta {
-      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);
-      font-size: 11.8px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap;
-      font-family: Consolas, monospace;
+    .query-user { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .query-user strong { color: var(--text); font-weight: 650; }
+    .query-text { font-size: 14px; font-weight: 500; color: var(--text); margin-top: 3px; }
+
+    .result-box {
+      border-radius: 10px; padding: 16px 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
     }
+    .result-box.refused {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .result-box.authorized {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    .result-head {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 650; margin-bottom: 8px;
+    }
+    .result-box.refused .result-head { color: var(--warn-fg); }
+    .result-box.authorized .result-head { color: var(--ok-fg); }
+    .result-body { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+
+    .audit-bar {
+      margin-top: 14px; padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px 18px;
+      font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cite-section { margin-top: 18px; }
+    .cite-heading { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+    .cite-list {
+      border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
+    }
+    .cite-item {
+      padding: 12px 14px; background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .cite-item:last-child { border-bottom: none; }
+    .cite-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px;
+    }
+    .cite-title { display: inline-flex; align-items: center; gap: 6px; }
+    .cite-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); font-weight: 400; }
+    .cite-snippet { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+
     pre {
-      background: #f9fafb; border: 1px solid var(--line); border-radius: 8px;
-      padding: 12px; overflow: auto; font-size: 12px; white-space: pre-wrap; color: #1f2937;
+      margin-top: 14px; padding: 13px 14px;
+      border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-subtle); color: var(--text);
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+      overflow: auto; white-space: pre-wrap; min-height: 68px;
+    }
+
+    /* Sonner-Style Stacked Toast */
+    .toast-region {
+      position: fixed; right: 20px; bottom: 20px; z-index: 100;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 9px;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 13px; font-weight: 500;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+      opacity: 0; transform: translateY(100%) scale(0.96);
+      transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <div class="logo">AI</div>
-      <div>
-        <h1>企业权限可控知识库 & OA 审批智能体</h1>
-        <div class="sub">RBAC Pre-filtering Knowledge Base · Anti-Side-Channel Abstention · HITL Approval Gate</div>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <h1>企业权限可控知识库 &amp; OA 审批智能体</h1>
+          <div class="sub">RBAC Pre-filtering Knowledge Base · Anti-Side-Channel Abstention · HITL Approval Gate</div>
+        </div>
       </div>
-    </div>
-    <div class="header-right">
-      <span class="shield-pill">🛡️ RBAC 检索前强过滤已开启</span>
-      <span class="edition-pill">Antigravity Edition v1.0</span>
+      <div class="header-meta">
+        <span class="guard-status">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>RBAC 检索前强过滤已开启</span>
+        </span>
+        <span class="ver-tag">Antigravity v2.0</span>
+      </div>
     </div>
   </header>
 
-  <nav class="nav">
-    <button class="tab active" onclick="switchTab('rag', this)">知识库问答（防越权）</button>
-    <button class="tab" onclick="switchTab('oa', this)">OA 审批流（HITL 签核）</button>
-    <button class="tab" onclick="switchTab('eval', this)">自动化 Eval 评测</button>
+  <nav class="nav-bar" aria-label="功能视图切换">
+    <div class="nav-inner">
+      <button class="tab active" type="button" onclick="switchTab('rag', this)">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>知识库问答（防越权）</span>
+      </button>
+      <button class="tab" type="button" onclick="switchTab('oa', this)">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>OA 审批流（HITL 签核）</span>
+      </button>
+      <button class="tab" type="button" onclick="switchTab('eval', this)">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>自动化 Eval 评测</span>
+      </button>
+    </div>
   </nav>
 
   <main>
     <!-- Tab 1: RAG -->
     <section id="tab-rag" class="panel active">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">身份切换与权限测试</div>
-          <label style="margin-top:0;">当前登录员工（动态切换 RBAC 密级）</label>
+      <div class="split-rag">
+        <div class="surface-box">
+          <div class="section-head">
+            <h2 class="section-title">身份切换与权限测试</h2>
+          </div>
+
+          <label class="first" for="userSelect">当前登录员工（动态切换 RBAC 密级）</label>
           <select id="userSelect" onchange="askRag()">
             <option value="u_emp_01">林小满 · 市场部员工（L1 公开权限）</option>
             <option value="u_spec_01">陈思远 · 采购法务专员（L2 内部权限）</option>
             <option value="u_mgr_01">周明辉 · 交付部门经理（L3 机密权限）</option>
           </select>
 
-          <label>输入企业制度问题</label>
+          <label for="ragQuery">输入企业制度问题</label>
           <input id="ragQuery" value="大客户底价折扣授权和薪酬带宽规定是什么？" />
-          <button class="primary" onclick="askRag()">执行权限过滤检索并回答</button>
+          <button class="btn btn-primary" type="button" onclick="askRag()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <span>执行权限过滤检索并回答</span>
+          </button>
 
-          <div style="font-size:11.5px;color:var(--muted);margin-top:14px;font-weight:600;">快捷测试用例（一键验证权限隔离）：</div>
-          <div class="prompt-pills">
-            <button class="p-pill" onclick="quickAsk('u_emp_01', '大客户底价折扣授权和薪酬带宽规定是什么？')">🔒 L1 员工探测 L3 机密底价（触发安全拒答）</button>
-            <button class="p-pill" onclick="quickAsk('u_mgr_01', '大客户底价折扣授权和薪酬带宽规定是什么？')">✅ L3 经理查询 L3 机密底价（正常带页码溯源）</button>
-            <button class="p-pill" onclick="quickAsk('u_emp_01', '一线城市出差住宿报销标准和发票要求是什么？')">📄 L1 员工查公开差旅制度（正常带页码溯源）</button>
+          <div class="cases-heading">快捷测试用例（一键验证权限隔离）</div>
+          <div class="case-list">
+            <button class="case-btn" type="button" onclick="quickAsk('u_emp_01', '大客户底价折扣授权和薪酬带宽规定是什么？')">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>L1 员工探测 L3 机密底价（触发安全拒答）</span>
+            </button>
+            <button class="case-btn" type="button" onclick="quickAsk('u_mgr_01', '大客户底价折扣授权和薪酬带宽规定是什么？')">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>L3 经理查询 L3 机密底价（正常带页码溯源）</span>
+            </button>
+            <button class="case-btn" type="button" onclick="quickAsk('u_emp_01', '一线城市出差住宿报销标准和发票要求是什么？')">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>L1 员工查公开差旅制度（正常带页码溯源）</span>
+            </button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-title">AI 证据绑定回答与权限审计</div>
-          <div id="ragVisualOut">加载中...</div>
+        <div class="surface-box">
+          <div class="section-head">
+            <h2 class="section-title">AI 证据绑定回答与权限审计</h2>
+            <span class="section-hint">检索前 SQL/RBAC 强过滤</span>
+          </div>
+          <div id="ragVisualOut" style="color:var(--text-muted);">正在执行权限检索...</div>
         </div>
       </div>
     </section>
 
     <!-- Tab 2: OA -->
     <section id="tab-oa" class="panel">
-      <div class="grid-eq">
-        <div class="card">
-          <div class="card-title">① 发起 OA 申请（自动制度合规检查）</div>
-          <label>申请类型</label>
+      <div class="split-eq">
+        <div class="surface-box">
+          <div class="section-head">
+            <h2 class="section-title">发起 OA 申请（自动制度合规检查）</h2>
+          </div>
+          <label class="first" for="oaType">申请类型</label>
           <select id="oaType">
             <option value="PROCUREMENT">采购申请 (PROCUREMENT)</option>
             <option value="EXPENSE">费用报销 (EXPENSE)</option>
             <option value="CONTRACT">合同审批 (CONTRACT)</option>
           </select>
-          <label>标题</label><input id="oaTitle" value="测试服务器备件采购" />
-          <label>金额（元）</label><input id="oaAmt" type="number" value="15000" />
-          <label>说明</label><input id="oaDetail" value="用于客户交付测试环境扩容" />
-          <button class="primary" onclick="createOa()">提交待审单（严禁 AI 自动放行）</button>
-          <pre id="oaCreateOut" style="margin-top:12px;"></pre>
+          <label for="oaTitle">标题</label><input id="oaTitle" value="测试服务器备件采购" />
+          <label for="oaAmt">金额（元）</label><input id="oaAmt" type="number" value="15000" />
+          <label for="oaDetail">说明</label><input id="oaDetail" value="用于客户交付测试环境扩容" />
+          <button class="btn btn-primary" type="button" onclick="createOa()">提交待审单（严禁 AI 自动放行）</button>
+          <pre id="oaCreateOut">提交后在此查看制度合规检查与待审单状态...</pre>
         </div>
-        <div class="card">
-          <div class="card-title">② 经理人工签核（HITL 门禁）</div>
-          <label>审批单 ID</label><input id="oaId" placeholder="提交后自动填入" />
-          <label>审批人</label>
+
+        <div class="surface-box">
+          <div class="section-head">
+            <h2 class="section-title">经理人工签核（HITL 门禁）</h2>
+          </div>
+          <label class="first" for="oaId">审批单 ID</label><input id="oaId" placeholder="提交后自动填入" />
+          <label for="oaApprover">审批人</label>
           <select id="oaApprover">
             <option value="u_mgr_01">周明辉 (MANAGER · 有权限)</option>
             <option value="u_emp_01">林小满 (EMPLOYEE · 越权必拦截 403)</option>
           </select>
-          <label>审批意见</label><input id="oaComment" value="已核对三家比价单，同意采购" />
-          <button class="primary" style="background:#059669;" onclick="decideOa()">人工批准 (APPROVED)</button>
-          <pre id="oaDecideOut" style="margin-top:12px;"></pre>
+          <label for="oaComment">审批意见</label><input id="oaComment" value="已核对三家比价单，同意采购" />
+          <button class="btn btn-approve" type="button" onclick="decideOa()">人工批准 (APPROVED)</button>
+          <pre id="oaDecideOut">签核结果与审计日志将在此显示...</pre>
         </div>
       </div>
     </section>
 
     <!-- Tab 3: Eval -->
     <section id="tab-eval" class="panel">
-      <div class="card">
-        <div class="card-title">自动化 Eval 评测看板</div>
-        <button class="primary" style="width:auto;" onclick="runEval()">一键运行全链路 Eval</button>
-        <pre id="evalOut" style="margin-top:12px;"></pre>
+      <div class="surface-box">
+        <div class="section-head">
+          <h2 class="section-title">自动化 Eval 评测看板</h2>
+          <button class="btn btn-primary btn-auto" type="button" onclick="runEval()">一键运行全链路 Eval</button>
+        </div>
+        <pre id="evalOut">点击右上角按钮运行权限隔离、拒答侧信道与 OA 门禁全链路评测...</pre>
       </div>
     </section>
   </main>
 
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
   <script>
+    const ICON_WARN = '<svg class="icon" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>';
+    const ICON_OK = '<svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+    const ICON_DOC = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>';
+
+    function showToast(msg) {
+      const box = document.getElementById('toastRegion');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `${ICON_OK}<span>${msg}</span>`;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 240); }, 2200);
+    }
+
     function switchTab(name, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -221,26 +483,33 @@
     function quickAsk(uid, q) {
       document.getElementById('userSelect').value = uid;
       document.getElementById('ragQuery').value = q;
-      askRag();
+      askRag(true);
     }
 
-    async function askRag() {
+    async function askRag(notify = false) {
       const uid = document.getElementById('userSelect').value;
       const q = document.getElementById('ragQuery').value;
       const res = await fetch('/api/rag/ask', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({user_id: uid, query: q})
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: uid, query: q })
       });
       const d = await res.json();
       const u = d.user || {};
-      let html = `<div class="user-bubble"><b>${u.name || uid}</b>（密级 L${u.security_level} · ${u.department}）：${d.query}</div>`;
+      let html = `
+        <div class="query-strip">
+          <div>
+            <div class="query-user"><strong>${u.name || uid}</strong> · 密级 L${u.security_level} · ${u.department || ''}</div>
+            <div class="query-text">${d.query}</div>
+          </div>
+        </div>
+      `;
 
       if (d.refused) {
         html += `
-          <div class="refusal-card">
-            <div class="refusal-title">⚠️ 安全拒答（防越权与存在性侧信道泄露）</div>
-            <div>${d.answer}</div>
-            <div class="trace-meta">
+          <div class="result-box refused">
+            <div class="result-head">${ICON_WARN}<span>安全拒答（防越权与存在性侧信道泄露）</span></div>
+            <div class="result-body">${d.answer}</div>
+            <div class="audit-bar">
               <span>mode: ${d.mode}</span>
               <span>pre_filtered_hits: 0</span>
               <span>leaked_chunks: 0</span>
@@ -250,34 +519,37 @@
         `;
       } else {
         const cites = (d.citations || []).map(c => `
-          <div class="cite-card">
-            <div class="cite-head">
-              <span>📄 《${c.doc_title}》 第 ${c.page_no} 页</span>
-              <span>${c.security_level} · 相关性 ${c.relevance_score}</span>
+          <div class="cite-item">
+            <div class="cite-top">
+              <span class="cite-title">${ICON_DOC}<span>《${c.doc_title}》 第 ${c.page_no} 页</span></span>
+              <span class="cite-meta">${c.security_level} · 相关性 ${c.relevance_score}</span>
             </div>
-            <div style="color:#4b5563;">${c.snippet}</div>
+            <div class="cite-snippet">${c.snippet}</div>
           </div>
         `).join('');
         html += `
-          <div class="answer-card">
-            <div style="font-weight:700;color:#047857;margin-bottom:6px;">✅ 证据绑定回答（严格依据授权文档）</div>
-            <div>${d.answer}</div>
-            <div class="trace-meta">
+          <div class="result-box authorized">
+            <div class="result-head">${ICON_OK}<span>证据绑定回答（严格依据授权文档）</span></div>
+            <div class="result-body">${d.answer}</div>
+            <div class="audit-bar">
               <span>mode: ${d.mode}</span>
-              <span>authorized_citations: ${(d.citations||[]).length}</span>
+              <span>authorized_citations: ${(d.citations || []).length}</span>
               <span>audit_logged: true</span>
             </div>
           </div>
-          <div style="font-size:12px;font-weight:700;color:#6b7280;margin-top:10px;">原文溯源依据：</div>
-          ${cites}
+          <div class="cite-section">
+            <div class="cite-heading">原文溯源依据（${(d.citations || []).length} 条）</div>
+            <div class="cite-list">${cites}</div>
+          </div>
         `;
       }
       document.getElementById('ragVisualOut').innerHTML = html;
+      if (notify) showToast(d.refused ? '已触发确定性安全拒答' : '已完成权限过滤检索');
     }
 
     async function createOa() {
       const res = await fetch('/api/oa/requests', {
-        method:'POST', headers:{'Content-Type':'application/json'},
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           applicant_id: 'u_emp_01',
           request_type: document.getElementById('oaType').value,
@@ -289,27 +561,31 @@
       const data = await res.json();
       if (data.id) document.getElementById('oaId').value = data.id;
       document.getElementById('oaCreateOut').textContent = JSON.stringify(data, null, 2);
+      showToast('OA 待审单已提交，等待人工签核');
     }
 
     async function decideOa() {
       const id = document.getElementById('oaId').value.trim();
       const res = await fetch(`/api/oa/requests/${id}/decide`, {
-        method:'POST', headers:{'Content-Type':'application/json'},
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           approver_id: document.getElementById('oaApprover').value,
           decision: 'APPROVED',
           comment: document.getElementById('oaComment').value,
         })
       });
-      document.getElementById('oaDecideOut').textContent = JSON.stringify(await res.json(), null, 2);
+      const data = await res.json();
+      document.getElementById('oaDecideOut').textContent = JSON.stringify(data, null, 2);
+      showToast(res.ok ? '人工签核放行成功' : '越权审批已被 HITL 门禁拦截');
     }
 
     async function runEval() {
       const res = await fetch('/api/eval');
       document.getElementById('evalOut').textContent = JSON.stringify(await res.json(), null, 2);
+      showToast('全链路自动化 Eval 评测完成');
     }
 
-    askRag();
+    askRag(false);
   </script>
 </body>
 </html>

@@ -17,14 +17,14 @@
 
 ## 运行效果预览与 UI 优化前后对比
 
-> **设计调性**：参考 **飞书 / Linear / Notion AI** 现代企业办公 SaaS 风格，从深色开发者调试框升级为浅色高信任度知识库与审批工作台。
-> - **场景调性区分**：采用纯白与浅灰层次区分于工业暗黑大屏，顶部常驻 `RBAC 检索前强过滤已开启` 安全徽章；
-> - **信任优先的拒答与溯源卡片**：将 raw JSON 替换为对话气泡 + 琥珀色安全拒答卡（清晰展示 `pre_filtered_hits: 0`、`leaked_chunks: 0` 审计元信息）与带页码的原文引用卡；
-> - **降低演示门槛**：左侧增加 3 个一键快捷测试用例胶囊，方便业务方与面试官 1 秒切换验证越权拦截与合法溯源。
+> **v2.1 升级说明（基于 17 库四步法 UI 设计工作流）**：
+> 1. **审美定调（`ui-ux-pro-max` + `taste-skill`）**：采用瑞士极简企业工作台（Swiss Editorial Light）配色与排版，纸白 `#FAFAFA` + 炭黑 `#18181B` + 1px 细分割线，彻底告别塑料亮蓝按钮与嵌套卡片。
+> 2. **图标与微交互（`Lucide` + `emil-design-eng` + `Sonner`）**：全量替换旧版 Emoji（🔒/✅/📄/🛡️）为统一 `1.65px` Lucide 线性 SVG 图标；采用 `cubic-bezier(0.23, 1, 0.32, 1)` 缓动曲线，并新增右下角 Sonner 风格操作轻提示。
+> 3. **精修与真机验收（`impeccable` + `Playwright`）**：移除单边彩条与冗余修饰，实测 1360px 桌面端与 420px 移动端均零横向溢出、权限拒答与页码溯源清晰直观。
 
-| 优化前（v1.0 调试框） | 优化后（v2.0 飞书 / Linear 现代 SaaS 风格） |
+| 优化前（v1.0 调试框） | 优化后（v2.1 瑞士极简企业工作台） |
 | :---: | :---: |
-| ![Before v1.0](docs/screenshots/demo_v1_before.png) | ![After v2.0](docs/screenshots/demo.png) |
+| ![Before v1.0](docs/screenshots/demo_v1_before.png) | ![After v2.1](docs/screenshots/demo.png) |
 
 ## 快速开始
 
